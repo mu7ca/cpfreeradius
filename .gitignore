@@ -1,0 +1,5 @@
+# .gitignore
+*.log
+*.bak
+*.tmp
+*.tar.gz
