@@ -8,7 +8,6 @@ https://github.com/mu7ca/cpfreeradius
 This project builds a custom FreeRADIUS container with configuration
 extracted from a Cradlepoint deployment.
 
-There are prebuilt certificates inside the container, which can be accessed in /etc/raddb/certs/
 ----------------------------------
 
 ## Build the Image
@@ -22,16 +21,15 @@ docker build -t cpfreeradius .
 YAML
 ----------------------------------
 
-version: "1.0"
-
+version: '2.4'
 services:
   freeradius:
-    image: cpfreeradius
+    image: ghcr.io/mu7ca/cpfreeradius:latest
     container_name: freeradius
     restart: unless-stopped
     ports:
-      - "1812:1812/udp"
-      - "1813:1813/udp"
+      - 1812:1812/udp
+      - 1813:1813/udp
     volumes:
       - raddb:/etc/raddb
     environment:
